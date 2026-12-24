@@ -1252,8 +1252,8 @@
   },
   "runtime": {
     "file": "skeleton.glb",
-    "bytes": 5221116,
-    "sha256": "c68b05d97d70c4d33363bf71d9885c191eb25f61a82dbba935a726ddd8e60ac8"
+    "bytes": 2221756,
+    "sha256": "3b7e32b50a4960e64e21af9ff3de04ee5100135897aece41846c0dfad720cb36"
   },
   "structures": [
     {

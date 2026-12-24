@@ -1,11 +1,12 @@
 import { mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { Document, NodeIO } from '@gltf-transform/core'
+import { Document } from '@gltf-transform/core'
 import { BufferGeometry, Float32BufferAttribute, Color } from 'three'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import inputs from './model-inputs.json'
 import { structures } from '../src/anatomy'
+import { compress, modelIO } from './compress-model'
 
 const sha = (data: Uint8Array) => createHash('sha256').update(data).digest('hex')
 await mkdir('.asset-cache', { recursive: true })
@@ -184,7 +185,7 @@ for (const { structure, positions, indices } of prepared) {
   )
   geometry.dispose()
 }
-const runtime = await new NodeIO().writeBinary(doc)
+const runtime = await (await modelIO()).writeBinary(await compress(doc))
 await Bun.write('public/models/skeleton.glb', runtime)
 const manifest = {
   dataset: 'BodyParts3D',
